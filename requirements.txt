@@ -1,0 +1,9 @@
+pytest
+Send2Trash>=1.8
+pdfplumber
+streamlit>=1.67,<2
+plotly
+pandas
+openpyxl
+
+sqlcipher3-wheels==0.5.7

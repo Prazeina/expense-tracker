@@ -1,0 +1,100 @@
+{"q": "How much did I spend?", "expect": [{"tool": "total", "metric": "spending", "period": ""}]}
+{"q": "How much did we spend last month?", "expect": [{"tool": "total", "period": "2026-11"}]}
+{"q": "What did I spend in October?", "expect": [{"tool": "total", "period": "2026-10"}]}
+{"q": "Total spending in 2025", "expect": [{"tool": "total", "period": "2025"}]}
+{"q": "How much on groceries this month?", "expect": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}
+{"q": "How much did we spend eating out in November?", "expect": [{"tool": "total", "category": "Restaurants/Food", "period": "2026-11"}]}
+{"q": "Gas spending this year", "expect": [{"tool": "total", "category": "Gas", "period": "2026"}]}
+{"q": "How much did I spend at Costco?", "expect": [{"tool": "total", "merchant": "Costco", "period": ""}]}
+{"q": "How much went to Amazon in September?", "expect": [{"tool": "total", "merchant": "Amazon", "period": "2026-09"}]}
+{"q": "How much did my partner spend last month?", "expect": [{"tool": "total", "person": "Partner", "period": "2026-11"}]}
+{"q": "What did the joint account spend in October?", "expect": [{"tool": "total", "person": "Joint", "period": "2026-10"}]}
+{"q": "How much income did we get this year?", "expect": [{"tool": "total", "metric": "income", "period": "2026"}]}
+{"q": "How much did I invest in 2025?", "expect": [{"tool": "total", "metric": "investments", "period": "2025"}]}
+{"q": "How much did we send in money transfers?", "expect": [{"tool": "total", "metric": "transfer"}]}
+{"q": "How much did we move to savings last month?", "expect": [{"tool": "total", "metric": "savings", "period": "2026-11"}]}
+{"q": "How much did I spend on coffee?", "expect": [{"tool": "total", "category": "Restaurants/Food"}]}
+{"q": "Rent in December", "expect": [{"tool": "total", "category": "Housing", "period": "2026-12"}]}
+{"q": "Spending on subscriptions this year", "expect": [{"tool": "total", "category": "Subscriptions", "period": "2026"}]}
+{"q": "How much did I spend between March 1 and March 15?", "expect": [{"tool": "total", "start": "2026-03-01", "end": "2026-03-15", "period": ""}]}
+{"q": "What did I spend on December 3rd?", "expect": [{"tool": "total", "start": "2026-12-03", "end": "2026-12-03"}]}
+{"q": "How much did I spend without rent?", "expect": [{"tool": "total", "exclude_categories": ["Housing"]}]}
+{"q": "Spending excluding Costco and Amazon in November", "expect": [{"tool": "total", "period": "2026-11", "exclude_merchants": ["Costco", "Amazon"]}]}
+{"q": "Where did I spend the most?", "expect": [{"tool": "top_merchant", "period": ""}]}
+{"q": "Which category cost the most last month?", "expect": [{"tool": "top_category", "period": "2026-11"}]}
+{"q": "What was my biggest category in 2025?", "expect": [{"tool": "top_category", "period": "2025"}]}
+{"q": "Which restaurant did we spend the most at?", "expect": [{"tool": "top_merchant", "category": "Restaurants/Food"}]}
+{"q": "Where did my partner spend the most in October?", "expect": [{"tool": "top_merchant", "person": "Partner", "period": "2026-10"}]}
+{"q": "Break down my spending by category", "expect": [{"tool": "categories"}]}
+{"q": "Top 5 merchants this year", "expect": [{"tool": "merchants", "period": "2026", "limit": 5}]}
+{"q": "Show spending by person", "expect": [{"tool": "people"}]}
+{"q": "Month by month spending this year", "expect": [{"tool": "months", "period": "2026"}]}
+{"q": "Grocery spending by month", "expect": [{"tool": "months", "category": "Groceries"}]}
+{"q": "Top 10 restaurants", "expect": [{"tool": "merchants", "category": "Restaurants/Food", "limit": 10}]}
+{"q": "Category breakdown for November", "expect": [{"tool": "categories", "period": "2026-11"}]}
+{"q": "Show my Costco purchases", "expect": [{"tool": "transactions", "merchant": "Costco"}]}
+{"q": "List transactions in December over $100", "expect": [{"tool": "transactions", "period": "2026-12", "minimum": 100}]}
+{"q": "What were my 5 largest purchases?", "expect": [{"tool": "largest", "limit": 5}]}
+{"q": "What was the biggest purchase last month?", "expect": [{"tool": "largest", "limit": 1, "period": "2026-11"}]}
+{"q": "Show my refunds this year", "expect": [{"tool": "refunds", "period": "2026"}]}
+{"q": "List all gas purchases in October", "expect": [{"tool": "transactions", "category": "Gas", "period": "2026-10"}]}
+{"q": "Show purchases above $500", "expect": [{"tool": "transactions", "minimum": 500}]}
+{"q": "How many times did I go to Starbucks?", "expect": [{"tool": "count", "merchant": "Starbucks"}]}
+{"q": "How many purchases did we make in November?", "expect": [{"tool": "count", "period": "2026-11"}]}
+{"q": "How many times did we eat out last month?", "expect": [{"tool": "count", "category": "Restaurants/Food", "period": "2026-11"}]}
+{"q": "What's my average monthly spending?", "expect": [{"tool": "monthly_average"}]}
+{"q": "Average monthly grocery bill", "expect": [{"tool": "monthly_average", "category": "Groceries"}]}
+{"q": "Find recurring payments", "expect": [{"tool": "recurring"}]}
+{"q": "Which merchants do I pay every month?", "expect": [{"tool": "recurring"}]}
+{"q": "How much was left over in December?", "expect": [{"tool": "cash_flow", "period": "2026-12"}]}
+{"q": "What's our cash flow this year?", "expect": [{"tool": "cash_flow", "period": "2026"}]}
+{"q": "What percentage of spending went to groceries?", "expect": [{"tool": "spending_share", "category": "Groceries"}]}
+{"q": "What share of income goes to rent?", "expect": [{"tool": "income_share", "category": "Housing"}]}
+{"q": "What % of our income did we spend on restaurants last month?", "expect": [{"tool": "income_share", "category": "Restaurants/Food", "period": "2026-11"}]}
+{"q": "How can I save money?", "expect": [{"tool": "savings_ideas"}]}
+{"q": "How could I cut spending by 15%?", "expect": [{"tool": "savings_ideas", "rate": 15}]}
+{"q": "Did we spend more in December than November?", "expect": [{"tool": "compare", "period": "2026-12", "compare_period": "2026-11"}]}
+{"q": "Compare October and September spending", "expect": [{"tool": "compare", "period": "2026-10", "compare_period": "2026-09"}]}
+{"q": "Was 2026 spending higher than 2025?", "expect": [{"tool": "compare", "period": "2026", "compare_period": "2025"}]}
+{"q": "Did groceries go up from October to November?", "expect": [{"tool": "compare", "category": "Groceries", "period": "2026-11", "compare_period": "2026-10"}]}
+{"q": "Compare my partner's spending this month with last month", "expect": [{"tool": "compare", "person": "Partner", "period": "2026-12", "compare_period": "2026-11"}]}
+{"q": "What were our biggest changes from October to November?", "expect": [{"tool": "compare", "period": "2026-11", "compare_period": "2026-10"}]}
+{"q": "Mark Demo Ramen as Japanese food", "expect": [{"tool": "recategorize", "merchant": "Demo Ramen", "category": "Restaurants/Food", "subcategory": "Japanese"}]}
+{"q": "Change Shell to gas", "expect": [{"tool": "recategorize", "merchant": "Shell", "category": "Gas"}]}
+{"q": "Put Target under general merchandise", "expect": [{"tool": "recategorize", "merchant": "Target", "category": "Shopping", "subcategory": "General Merchandise"}]}
+{"q": "Rename SQ BLUE BOTTLE to Blue Bottle and file it under coffee", "expect": [{"tool": "recategorize", "merchant": "SQ BLUE BOTTLE", "new_merchant": "Blue Bottle", "category": "Restaurants/Food", "subcategory": "Coffee & Cafes"}]}
+{"q": "Show my top categories and my top 3 merchants", "expect": [{"tool": "categories"}, {"tool": "merchants", "limit": 3}]}
+{"q": "How much did I spend in November and how much income came in?", "expect": [{"tool": "total", "metric": "spending", "period": "2026-11"}, {"tool": "total", "metric": "income", "period": "2026-11"}]}
+{"q": "Groceries by month and restaurants by month", "expect": [{"tool": "months", "category": "Groceries"}, {"tool": "months", "category": "Restaurants/Food"}]}
+{"q": "What about November?", "context": [{"q": "How much on groceries in December?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}], "expect": [{"tool": "total", "category": "Groceries", "period": "2026-11"}]}
+{"q": "And my partner?", "context": [{"q": "How much on groceries in December?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}], "expect": [{"tool": "total", "category": "Groceries", "period": "2026-12", "person": "Partner"}]}
+{"q": "Without Costco?", "context": [{"q": "How much on groceries in December?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}], "expect": [{"tool": "total", "category": "Groceries", "period": "2026-12", "exclude_merchants": ["Costco"]}]}
+{"q": "Show those transactions", "context": [{"q": "How much on groceries in December?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}], "expect": [{"tool": "transactions", "category": "Groceries", "period": "2026-12"}]}
+{"q": "Compare with November", "context": [{"q": "How much on groceries in December?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}], "expect": [{"tool": "compare", "category": "Groceries", "period": "2026-12", "compare_period": "2026-11"}]}
+{"q": "Break that down by merchant", "context": [{"q": "How much on groceries in December?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}], "expect": [{"tool": "merchants", "category": "Groceries", "period": "2026-12"}]}
+{"q": "How about restaurants?", "context": [{"q": "How much on groceries in December?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-12"}]}], "expect": [{"tool": "total", "category": "Restaurants/Food", "period": "2026-12"}]}
+{"q": "And in October?", "context": [{"q": "Where did I spend the most last month?", "steps": [{"tool": "top_merchant", "period": "2026-11"}]}], "expect": [{"tool": "top_merchant", "period": "2026-10"}]}
+{"q": "What percentage is that?", "context": [{"q": "Did we spend more in December than November?", "steps": [{"tool": "compare", "period": "2026-12", "compare_period": "2026-11"}]}], "expect": [{"tool": "compare", "period": "2026-12", "compare_period": "2026-11"}]}
+{"q": "What about for my partner?", "context": [{"q": "Did we spend more in December than November?", "steps": [{"tool": "compare", "period": "2026-12", "compare_period": "2026-11"}]}], "expect": [{"tool": "compare", "period": "2026-12", "compare_period": "2026-11", "person": "Partner"}]}
+{"q": "Make it 10", "context": [{"q": "Top 5 merchants this year", "steps": [{"tool": "merchants", "period": "2026", "limit": 5}]}], "expect": [{"tool": "merchants", "period": "2026", "limit": 10}]}
+{"q": "Last year?", "context": [{"q": "Top 5 merchants this year", "steps": [{"tool": "merchants", "period": "2026", "limit": 5}]}], "expect": [{"tool": "merchants", "period": "2025", "limit": 5}]}
+{"q": "How many purchases was that?", "context": [{"q": "How much did I spend last month?", "steps": [{"tool": "total", "period": "2026-11"}]}], "expect": [{"tool": "count", "period": "2026-11"}]}
+{"q": "How much income did we get this year?", "context": [{"q": "How much did I spend last month?", "steps": [{"tool": "total", "period": "2026-11"}]}], "expect": [{"tool": "total", "metric": "income", "period": "2026"}]}
+{"q": "What about 5%?", "context": [{"q": "How can I save money?", "steps": [{"tool": "savings_ideas"}]}], "expect": [{"tool": "savings_ideas", "rate": 5}]}
+{"q": "Mark Demo Ramen as Japanese", "context": [{"q": "How much on restaurants in December?", "steps": [{"tool": "total", "category": "Restaurants/Food", "period": "2026-12"}]}], "expect": [{"tool": "recategorize", "merchant": "Demo Ramen", "category": "Restaurants/Food", "subcategory": "Japanese"}]}
+{"q": "Just me", "context": [{"q": "How much did we spend in December?", "steps": [{"tool": "total", "period": "2026-12"}]}], "expect": [{"tool": "total", "period": "2026-12", "person": "Me"}]}
+{"q": "Same for October", "context": [{"q": "Category breakdown for November", "steps": [{"tool": "categories", "period": "2026-11"}]}], "expect": [{"tool": "categories", "period": "2026-10"}]}
+{"q": "Only the ones over $100", "context": [{"q": "Show my Costco purchases", "steps": [{"tool": "transactions", "merchant": "Costco"}]}], "expect": [{"tool": "transactions", "merchant": "Costco", "minimum": 100}]}
+{"q": "Include Costco again", "context": [{"q": "December spending without Costco", "steps": [{"tool": "total", "period": "2026-12", "exclude_merchants": ["Costco"]}]}], "expect": [{"tool": "total", "period": "2026-12", "exclude_merchants": []}]}
+{"q": "What was the top category?", "context": [{"q": "How much did we spend in October?", "steps": [{"tool": "total", "period": "2026-10"}]}], "expect": [{"tool": "top_category", "period": "2026-10"}]}
+{"q": "And the month before that?", "context": [{"q": "Groceries in November?", "steps": [{"tool": "total", "category": "Groceries", "period": "2026-11"}]}], "expect": [{"tool": "total", "category": "Groceries", "period": "2026-10"}]}
+{"q": "what did we blow on dining in oct", "expect": [{"tool": "total", "category": "Restaurants/Food", "period": "2026-10"}]}
+{"q": "Amazon this year?", "expect": [{"tool": "total", "merchant": "Amazon", "period": "2026"}]}
+{"q": "how much did I spend in May?", "expect": [{"tool": "total", "period": "2026-05"}]}
+{"q": "spending for Jan 2025", "expect": [{"tool": "total", "period": "2025-01"}]}
+{"q": "Biggest expenses in November", "expect": [{"tool": "largest", "period": "2026-11"}]}
+{"q": "How much did we pay in rent this year", "expect": [{"tool": "total", "category": "Housing", "period": "2026"}]}
+{"q": "Total on phone and internet", "expect": [{"tool": "total", "category": "Bills & Utilities"}]}
+{"q": "How much did my partner spend on Amazon last month", "expect": [{"tool": "total", "person": "Partner", "merchant": "Amazon", "period": "2026-11"}]}
+{"q": "What was our grocery spending each month this year?", "expect": [{"tool": "months", "category": "Groceries", "period": "2026"}]}
+{"q": "how much money came in last month", "expect": [{"tool": "total", "metric": "income", "period": "2026-11"}]}

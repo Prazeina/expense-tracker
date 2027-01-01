@@ -1,0 +1,16 @@
+[browser]
+# Don't send usage statistics to Streamlit
+gatherUsageStats = false
+
+[server]
+# Only reachable from this computer
+address = "localhost"
+port = 8501
+enableXsrfProtection = true
+enableCORS = true
+
+[theme]
+primaryColor = "#6366F1"
+
+[client]
+showErrorDetails = "none"

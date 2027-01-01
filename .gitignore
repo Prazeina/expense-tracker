@@ -1,0 +1,50 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---- Private financial data: never commit ----
+# real statements
+sample_data/
+statements/
+# database and uploaded files
+data/
+*.db
+*.pdf
+*.csv
+# the fake test statement is allowed
+!tests/fixtures/sample_statement.csv
+# your own merchants (reveals where you live/shop)
+app/personal_rules.json
+
+# macOS
+.DS_Store
+
+# Ask AI evaluation output
+evals/results/
+
+# Local secrets, exports and database sidecars
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.xlsx
+*.xls
+*.sqlite
+*.sqlite3
+*.sqlite*-*
+*.db-*
+*.bak
+*.log
+exports/
+backups/
+!demo/checking.csv
+
+# Local packaging workspaces
+/public-release/
+/expense-tracker-public.zip
+*.bundle
+*.tar.gz
