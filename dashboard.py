@@ -18,7 +18,9 @@ import streamlit as st
 import subprocess
 import sys
 
-from app import ask_ai, comparison, db, llm, settings, lock
+from app import ask_ai, comparison, db, llm, settings, lock, pdf_layouts
+from app import discover, pdf_parser
+from app.parser import StatementError
 from app.compare_ui import controls as comparison_controls, render as render_comparison
 from app.cashflow import credited_against_spending, deposits, earnings_mask
 from app.categories import CATEGORIES, NON_SPENDING, UNCATEGORIZED, is_manual_choice
@@ -32,7 +34,7 @@ from app.classifier import (
     write_rules_file,
 )
 from app.importer import (
-    IMAGE_TYPES, KIND_LABELS, backfill_balances, folder_status, import_found, inspect, month_for, move_to_trash,
+    sha256_of, IMAGE_TYPES, KIND_LABELS, backfill_balances, folder_status, import_found, inspect, month_for, move_to_trash,
     apply_category_overrides, reclassify, scan_folder,
 )
 
@@ -222,7 +224,8 @@ with st.sidebar:
         if not found:
             st.toast("No new statements found.", icon=":material/check_circle:")
         for f in errors:
-            st.error(f"{f.path.name}: {f.error}")
+            hint = " Open Statements to review the layout." if f.path.suffix.lower() == ".pdf" else ""
+            st.error(f"{f.path.name}: {f.error}{hint}")
         if ready and all(f.person for f in ready):
             run_import(ready, {f.sha256: f.person for f in ready}, use_llm)
         elif ready:
@@ -315,10 +318,11 @@ def save_uploads(uploads, month_choice: str) -> None:
                 tmp = Path(folder) / u.name
                 tmp.write_bytes(u.getvalue())
                 found = inspect(tmp)
-            if found.error:
+            if found.error and suffix != ".pdf":
                 problems.append(f"{u.name}: {found.error}")
                 continue
-            month = month_for(tmp, found.statement)
+            # Keep unfamiliar PDFs available for review before a month is known.
+            month = "" if found.error else month_for(tmp, found.statement)
         else:
             month = month_choice
         target = statements_dir / month / u.name
@@ -329,7 +333,7 @@ def save_uploads(uploads, month_choice: str) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open("xb") as output:
             output.write(u.getvalue())
-        saved.append(f"{month}/{target.name}")
+        saved.append(str(target.relative_to(statements_dir)))
     message = ""
     if saved:
         message += "Added " + ", ".join(saved) + ". "
@@ -447,6 +451,9 @@ def render_entry(e) -> None:
             with b.popover("🗑️", help="Remove"):
                 trash_button(e, key)
         else:
+            if e.status == "error" and e.path.suffix.lower() == ".pdf":
+                if st.button("Learn layout", key=f"learn_{key}", width="stretch"):
+                    st.session_state.layout_review = key
             with st.popover("🗑️ Remove", width="stretch"):
                 if e.status in ("imported", "missing"):
                     st.markdown(f"**{e.file['transactions']} transactions** from {e.name}")
@@ -459,6 +466,80 @@ def render_entry(e) -> None:
                         st.rerun()
                 if e.path:
                     trash_button(e, key)
+
+    if e.status == "error" and st.session_state.get("layout_review") == key:
+        review_layout(e)
+    elif e.status == "new" and e.found.statement.learned_layout:
+        with st.expander("Saved PDF layout · Review transactions"):
+            layout_preview(e.found.statement)
+            if st.button("Forget this layout", key=f"forget_layout_{key}"):
+                try:
+                    pdf_layouts.forget(pdf_parser.read_pdf_text(e.path))
+                except (OSError, StatementError):
+                    st.error("Couldn't remove this saved layout.")
+                    return
+                st.session_state.pop("pending", None)
+                st.rerun()
+
+
+def layout_preview(statement):
+    rows = statement.transactions
+    outgoing = sum(max(0, t.amount) for t in rows)
+    incoming = sum(max(0, -t.amount) for t in rows)
+    st.write(f"{len(rows)} transactions · Out {money(outgoing)} · In / credits {money(incoming)}")
+    st.dataframe([{"Date": t.date, "Description": t.description,
+                   "Out": max(0, t.amount), "In / credits": max(0, -t.amount)} for t in rows],
+                 hide_index=True, width="stretch")
+
+
+def review_layout(e):
+    token = e.found.sha256
+    plan_key = "layout_plan_" + token
+    if st.button("Cancel review", key="cancel_" + token):
+        st.session_state.pop(plan_key, None)
+        st.session_state.pop("layout_review", None)
+        st.rerun()
+    try:
+        text = pdf_parser.read_pdf_text(e.path)
+        if discover.matches(text):
+            st.warning("This Discover statement failed its built-in checks. Try a CSV instead.")
+            return
+        pdf_layouts.check_supported(text)
+        if plan_key not in st.session_state:
+            models = llm.local_models()
+            if not models:
+                st.info("Start Ollama with a downloaded local model and refresh to suggest a layout.")
+                return
+            default = llm.chat_model(cfg.get("chat_model", ""), models)
+            model = st.selectbox("Local model", models, index=models.index(default), key="model_" + token)
+            st.caption("Ollama receives column labels and masked row patterns. Review the result before saving.")
+            if not st.button("Suggest layout", key="suggest_" + token):
+                return
+            with st.spinner("Reading table layout…"):
+                st.session_state[plan_key] = pdf_layouts.suggest(text, model)
+        suggestion = st.session_state[plan_key]
+        plan = {}
+        labels = ["Account type", "Date order", "Amounts", "Balance"]
+        for col, label, (field, options) in zip(st.columns(4), labels, pdf_layouts.OPTIONS.items()):
+            plan[field] = col.selectbox(label, list(options), format_func=options.get,
+                                        index=list(options).index(suggestion[field]),
+                                        key=f"layout_{token}_{field}")
+        statement = pdf_layouts.parse(text, plan)
+        layout_preview(statement)
+        st.caption("Check every row, date and amount against the PDF. This layout will apply to matching statements.")
+        if st.button("Confirm and save layout", type="primary", key=f"confirm_{token}_{tuple(plan.values())}"):
+            if sha256_of(e.path) != token:
+                st.error("The file changed. Reopen the review.")
+                return
+            pdf_layouts.save(text, plan)
+            st.session_state.pop(plan_key, None)
+            st.session_state.pop("layout_review", None)
+            flash("Layout saved. Choose the account owner and import the statement.")
+            st.rerun()
+    except StatementError as exc:
+        st.warning(str(exc))
+    except OSError:
+        st.error("Could not read the file or save the layout. Check folder permissions.")
 
 
 def trash_button(e, key: str) -> None:

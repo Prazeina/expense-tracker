@@ -18,7 +18,13 @@ Removing a file or a dashboard entry does not guarantee erasure of edits,
 backups, exports or files in Trash. Demo mode uses a temporary directory that
 may survive an abrupt shutdown.
 
-Ollama features can pass questions, merchant descriptions and financial context
+For PDF layout suggestions, the tracker sends only recognized column labels,
+account-type flags and masked examples of row structure to a local model.
+The PDF and its transaction values are parsed in Python. Approved layouts
+are kept in `data/pdf_layouts.json` by default as hashed identifiers and
+format choices. They are private to the installation.
+
+Other Ollama features can pass questions, merchant descriptions and financial context
 to a local model process. Only enable them with a trusted local setup.
 Use the demo to make screenshots. Review log messages and paths before sharing.
 
