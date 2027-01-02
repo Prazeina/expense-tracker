@@ -44,6 +44,7 @@ class Statement:
     account_last4: str | None = None  # last 4 digits of the account, if printed
     holder: str | None = None         # name on the card, if printed
     ending_balance: float | None = None  # checking: balance at period_end, if printed
+    learned_layout: bool = False
 
 
 def _find_column(headers: list[str], options: list[str]) -> str | None:

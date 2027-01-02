@@ -61,6 +61,28 @@ tracker using the same port before launching. Keep the terminal open while using
    for refunds and excludes transfers and investments. Check classifications
    before relying on any totals.
 
+### Teach the tracker a new PDF layout
+
+If a text PDF fails the built-in parsers, find the file under **Statements**
+and click **Learn layout**. With Ollama running, choose a downloaded model
+and select **Suggest layout**. This works independently of AI categorization.
+
+1. Check account type, date order, amount signs and the running balance column.
+2. Compare the row count, dates, descriptions and both totals with the PDF.
+   Correct the dropdowns if needed. If any transaction is missing, cancel
+   and use a CSV. A matching balance alone cannot prove every row was read.
+3. Click **Confirm and save layout**, then select the owner and import as usual.
+
+Matching PDFs reuse the approved layout locally, even with Ollama offline.
+For a matching unimported file, expand **Saved PDF layout** to review the
+rows or forget the layout. Changes to headings can require another review.
+
+The layout reader expects an issuer heading, column names and single-line
+transactions starting with numeric dates. Amounts need two decimal places.
+It handles signed amounts, CR/DR markers, and separate debit and credit
+columns with explicit zeros or dashes. Scans, wrapped rows, missing columns
+and some bank-specific formats need a CSV. A failed Discover check stays blocked.
+
 ### Optional local AI
 
 Start Ollama with a locally installed chat model. Open **Ask AI**, pick a

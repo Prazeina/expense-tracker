@@ -172,4 +172,19 @@ def read_pdf_text(path: str | Path) -> str:
 
 
 def parse_pdf(path: str | Path) -> Statement:
-    return parse_statement_text(read_pdf_text(path))
+    from app import pdf_layouts
+
+    text = read_pdf_text(path)
+    if not text.strip():
+        raise StatementError("No readable text. Use a text PDF or CSV.")
+    try:
+        return parse_statement_text(text)
+    except ValueError as exc:
+        # Never bypass Discover's transaction and statement balance checks.
+        if not discover.matches(text):
+            learned = pdf_layouts.reuse(text)
+            if learned:
+                return learned
+        if isinstance(exc, StatementError):
+            raise
+        raise StatementError("Invalid statement date or amount.") from exc
