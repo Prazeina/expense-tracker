@@ -100,3 +100,9 @@ Removing a source file alone leaves imported rows in the database.
 Run tests with `.venv/bin/python -m pytest -q` on macOS or Linux and
 `.\.venv\Scripts\python.exe -m pytest -q` on Windows. Use synthetic fixtures
 for contributions. The project is available under the [MIT License](LICENSE).
+
+### Continuous integration
+
+GitHub Actions runs the full pytest suite on Ubuntu with Python 3.14 for
+every pull request and push to `main`. Tests use synthetic data and require
+no running Ollama server. See **Checks** on a pull request for results.
